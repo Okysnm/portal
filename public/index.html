@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NewsPro - Portal de Noticias</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>NewsPro</h1>
+            </div>
+            <nav class="navbar-menu">
+                <ul>
+                    <li><a href="index.html" class="active">Inicio</a></li>
+                    <li class="auth-menu">
+                        <span id="user-info" style="display: none;">
+                            <span id="username"></span>
+                            <a href="#" onclick="logout()">Cerrar sesión</a>
+                        </span>
+                        <span id="guest-links">
+                            <a href="login.html">Iniciar sesión</a>
+                            <a href="register.html" class="btn-primary">Registrarse</a>
+                        </span>
+                    </li>
+                    <li id="admin-link" style="display: none;">
+                        <a href="admin.html">Panel Admin</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="hero-section">
+            <h2>Últimas Noticias</h2>
+            <div class="filters">
+                <select id="category-filter" onchange="filterByCategory()">
+                    <option value="">Todas las categorías</option>
+                </select>
+                <input type="search" id="search-input" placeholder="Buscar noticias..." onkeyup="searchNews()">
+            </div>
+        </div>
+
+        <div id="news-container" class="news-grid">
+            <div class="loading">Cargando noticias...</div>
+        </div>
+
+        <div id="pagination" class="pagination"></div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 NewsPro. Todos los derechos reservados.</p>
+    </footer>
+
+    <div id="ad-banner" class="ad-banner"></div>
+
+    <script src="app.js"></script>
+    <script src="auth.js"></script>
+    <script src="news.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            loadCategories();
+            loadNews(1);
+        });
+    </script>
+</body>
+</html>

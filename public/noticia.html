@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noticia - NewsPro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1><a href="index.html">NewsPro</a></h1>
+            </div>
+            <nav class="navbar-menu">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li class="auth-menu">
+                        <span id="user-info" style="display: none;">
+                            <span id="username"></span>
+                            <a href="#" onclick="logout()">Cerrar sesión</a>
+                        </span>
+                        <span id="guest-links">
+                            <a href="login.html">Iniciar sesión</a>
+                            <a href="register.html" class="btn-primary">Registrarse</a>
+                        </span>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <article id="news-detail" class="news-article">
+            <div class="loading">Cargando artículo...</div>
+        </article>
+
+        <section class="comments-section">
+            <h3>Comentarios</h3>
+            
+            <div id="comment-form-container" style="display: none;">
+                <form id="comment-form" onsubmit="submitComment(event)">
+                    <textarea 
+                        id="comment-text" 
+                        placeholder="Deja tu comentario..."
+                        required
+                        rows="4"></textarea>
+                    <button type="submit" class="btn-primary">Publicar Comentario</button>
+                </form>
+            </div>
+
+            <div id="no-auth-message" class="alert alert-info">
+                <a href="login.html">Inicia sesión</a> para dejar un comentario
+            </div>
+
+            <div id="comments-list" class="comments-container"></div>
+        </section>
+
+        <div id="ad-banner" class="ad-banner"></div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 NewsPro. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="app.js"></script>
+    <script src="auth.js"></script>
+    <script src="news.js"></script>
+    <script>
+        let newsId = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            const params = new URLSearchParams(window.location.search);
+            newsId = params.get('id');
+            
+            if (!newsId) {
+                document.getElementById('news-detail').innerHTML = 
+                    '<div class="error">Noticia no encontrada</div>';
+                return;
+            }
+
+            loadNewsDetail(newsId);
+            loadComments(newsId);
+        });
+
+        function submitComment(event) {
+            event.preventDefault();
+            const token = localStorage.getItem('token');
+            const commentText = document.getElementById('comment-text').value;
+
+            apiCall('POST', '/api/index.php?action=comment&method=create', {
+                news_id: newsId,
+                content: commentText
+            }, token).then(data => {
+                if (data.success) {
+                    document.getElementById('comment-text').value = '';
+                    loadComments(newsId);
+                } else {
+                    alert(data.message || 'Error al publicar comentario');
+                }
+            }).catch(err => {
+                alert('Error: ' + err.message);
+            });
+        }
+    </script>
+</body>
+</html>

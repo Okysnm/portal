@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin - NewsPro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1><a href="index.html">NewsPro</a></h1>
+            </div>
+            <nav class="navbar-menu">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li>
+                        <span id="username"></span>
+                        <a href="#" onclick="logout()">Cerrar sesión</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container admin-container">
+        <div class="admin-sidebar">
+            <nav class="admin-menu">
+                <ul>
+                    <li><a href="#" onclick="switchTab('dashboard')">Dashboard</a></li>
+                    <li><a href="#" onclick="switchTab('noticias')">Gestionar Noticias</a></li>
+                    <li><a href="#" onclick="switchTab('comentarios')">Moderar Comentarios</a></li>
+                    <li><a href="#" onclick="switchTab('usuarios')">Usuarios</a></li>
+                    <li><a href="#" onclick="switchTab('publicidad')">Publicidad</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="admin-content">
+            <!-- Dashboard -->
+            <div id="tab-dashboard" class="admin-tab active">
+                <h2>Dashboard</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Noticias Totales</h3>
+                        <p id="stat-news">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Comentarios</h3>
+                        <p id="stat-comments">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Usuarios</h3>
+                        <p id="stat-users">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Comentarios Pendientes</h3>
+                        <p id="stat-pending">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gestionar Noticias -->
+            <div id="tab-noticias" class="admin-tab">
+                <h2>Gestionar Noticias</h2>
+                <button class="btn-primary" onclick="showNewsForm()">Crear Nueva Noticia</button>
+                <div id="news-form-container" style="display: none;">
+                    <form id="news-form" onsubmit="submitNews(event)">
+                        <div class="form-group">
+                            <label>Título</label>
+                            <input type="text" id="news-title" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Contenido</label>
+                            <textarea id="news-content" rows="6" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Categoría</label>
+                            <select id="news-category" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Imagen (URL)</label>
+                            <input type="text" id="news-image">
+                        </div>
+                        <button type="submit" class="btn-primary">Publicar</button>
+                        <button type="button" class="btn-secondary" onclick="hideNewsForm()">Cancelar</button>
+                    </form>
+                </div>
+                <div id="news-list" class="admin-list"></div>
+            </div>
+
+            <!-- Moderar Comentarios -->
+            <div id="tab-comentarios" class="admin-tab">
+                <h2>Moderar Comentarios</h2>
+                <div id="comments-moderation" class="admin-list"></div>
+            </div>
+
+            <!-- Usuarios -->
+            <div id="tab-usuarios" class="admin-tab">
+                <h2>Gestionar Usuarios</h2>
+                <div id="users-list" class="admin-list"></div>
+            </div>
+
+            <!-- Publicidad -->
+            <div id="tab-publicidad" class="admin-tab">
+                <h2>Gestionar Publicidad</h2>
+                <button class="btn-primary" onclick="showAdForm()">Crear Anuncio</button>
+                <div id="ad-form-container" style="display: none;">
+                    <form id="ad-form" onsubmit="submitAd(event)">
+                        <div class="form-group">
+                            <label>Título</label>
+                            <input type="text" id="ad-title" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Descripción</label>
+                            <textarea id="ad-desc" rows="4" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Imagen (URL)</label>
+                            <input type="text" id="ad-image" required>
+                        </div>
+                        <div class="form-group">
+                            <label>URL Destino</label>
+                            <input type="url" id="ad-link" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Crear Anuncio</button>
+                        <button type="button" class="btn-secondary" onclick="hideAdForm()">Cancelar</button>
+                    </form>
+                </div>
+                <div id="ads-list" class="admin-list"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 NewsPro. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="app.js"></script>
+    <script src="auth.js"></script>
+    <script src="admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAdminAuth();
+            loadCategories();
+            loadDashboard();
+        });
+    </script>
+</body>
+</html>
